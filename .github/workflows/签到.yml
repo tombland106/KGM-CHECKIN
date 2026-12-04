@@ -2,8 +2,11 @@ name: 签到
 on:
   schedule:
     # GitHub Actions 的 schedule 只支持 UTC，不支持 timezone 字段。
-    # UTC 00:17 = 北京时间 08:17
+    # 多个时间点互为备份：GitHub 定时任务可能延迟或被丢弃，脚本当天重复跑不会重复领取
+    # UTC 00:17 = 北京 08:17 / UTC 03:17 = 北京 11:17 / UTC 06:17 = 北京 14:17
     - cron: "17 0 * * *"
+    - cron: "17 3 * * *"
+    - cron: "17 6 * * *"
   workflow_dispatch:
 
 permissions:
