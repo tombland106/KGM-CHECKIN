@@ -49,6 +49,8 @@ jobs:
             echo "无变更"
           else
             git commit -m "chore: keepalive at $(date -u +'%Y-%m-%d')"
+            # 推送前先 rebase 到远端最新，避免并发提交导致 non-fast-forward 失败
+            git pull --rebase origin main
             git push
             echo "保活提交成功"
           fi
