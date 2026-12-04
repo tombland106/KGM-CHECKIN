@@ -451,7 +451,12 @@ async function sendNotify(title, content) {
     channels.push({ name: '云湖', fn: () => sendYunhu(title, content, process.env.YUNHU_BOT_KEY) })
   }
   if (process.env.SERVERCHAN_SENDKEY) {
-    channels.push({ name: 'Server酱', fn: () => sendServerChan(title, content, process.env.SERVERCHAN_SENDKEY) })
+    // 支持多个 SendKey（逗号 / 分号 / 空格分隔），让多个微信号各自收到同一份通知
+    const sendkeys = process.env.SERVERCHAN_SENDKEY.split(/[,，;；\s]+/).map(s => s.trim()).filter(Boolean)
+    sendkeys.forEach((key, i) => {
+      const label = sendkeys.length > 1 ? `Server酱#${i + 1}` : 'Server酱'
+      channels.push({ name: label, fn: () => sendServerChan(title, content, key) })
+    })
   }
   if (process.env.PUSHPLUS_TOKEN) {
     channels.push({ name: 'PushPlus', fn: () => sendPushPlus(title, content, process.env.PUSHPLUS_TOKEN, process.env.PUSHPLUS_TOPIC) })
